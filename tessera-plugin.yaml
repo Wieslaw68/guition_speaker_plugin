@@ -1,17 +1,26 @@
 id: guition_speaker
-version: "0.1.0"
-api: "0.24"
+version: "0.2.0"
+api: "0.40"
 icon: speaker-wireless
-maintainer: Wieslaw68
+maintainer: local
 license: AGPL-3.0-only
 stage: beta
-topics:
-  - media
-  - voice
-boards:
-  - guition
+topics: [media, voice]
+boards: [guition]
 requires:
+  esphome: 2026.11.1
   psram: true
-provides:
-  - speaker
-  - media_player
+provides: [speaker, media_player]
+# A conservative estimate; the actual flash increase depends on the ESPHome build.
+flash_kb: 700
+tiles:
+  - id: speaker
+    name: tile_name
+    icon: speaker-wireless
+    sizes: {min: 2x2, max: 2x2}
+    memory: 2048
+    example: tile_example
+settings:
+  - {key: media_player, label: setting_volume}
+  - {key: guition_speaker_mute, label: setting_mute}
+  - {key: guition_speaker_test, label: setting_test, hint: setting_test_hint}

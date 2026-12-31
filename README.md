@@ -1,38 +1,14 @@
-# Guition Speaker — plugin Tessera
+# Guition Speaker
 
-Plugin sprzętowy dla **Guition ESP32-S3-4848S040**. Dodaje do ekranu wyjście głośnikowe I2S oraz encję `media_player` Home Assistant. Obsługuje odtwarzanie mediów i komunikaty TTS z Home Assistant.
+Hardware audio and a local speaker tile for Tessera Screen Manager 0.4.140 (plugin API 0.40), Guition ESP32-S3-4848S040. It provides mono I2S (NS4168) and the Home Assistant `Media Player` entity with announcement/TTS and media pipelines. No microphone. Local controls also work without Home Assistant connectivity.
 
-## Co zawiera
+## Set up
 
-- Głośnik NS4168 jako zewnętrzny DAC I2S.
-- Odtwarzacz Home Assistant (`speaker_source`).
-- Oddzielne tory dla komunikatów i muzyki; komunikaty mają priorytet.
-- Audio wyłącznie **MONO**, 48 kHz / 16 bit.
-- Regulację głośności w ustawieniach ekranu.
-- Bez mikrofonu i bez funkcji nasłuchu.
+1. Check that the Guition board has the NS4168 speaker hardware and its jumpers are set to audio, not relays. Do not install `guition_relays` or any override that uses the same pins: BCLK GPIO1, LRCLK GPIO2, DOUT GPIO40.
+2. Replace the old plugin files in the same folder/repository (keep the ID `guition_speaker`), then update it in Tessera. If using a local folder, use `/config/tessera-plugins/guition_speaker/` containing `tessera-plugin.yaml` directly. Update the display firmware and wait for it to reconnect.
+3. Open Layout, add the **Speaker** tile from Plugins (2×2), and save/send the layout. Alternatively, open Settings → Plugins → Guition Speaker to change volume, mute or play a quiet test tone.
+4. Check the `Media Player` entity in Home Assistant and test a TTS announcement. The test only plays while idle or paused, at the selected volume (does not unmute). A sent tone is not proof of working speakers.
 
-## Połączenia
+## Hardware and limitations
 
-| Sygnał | GPIO |
-|---|---:|
-| I2S BCLK | GPIO1 |
-| I2S LRCLK | GPIO2 |
-| I2S DATA OUT | GPIO40 |
-
-Konfiguracja odpowiada wariantowi płytki z głośnikiem NS4168. Zwory muszą być ustawione dla głośnika, a nie dla przekaźników. Nie używaj jednocześnie przekaźników na tych samych liniach.
-
-## Instalacja
-
-1. W Tessera otwórz **Plugins**.
-2. Wybierz **Add with a link** i wskaż repozytorium zawierające ten katalog pluginu (po umieszczeniu go w GitHub).
-3. Wybierz ekran **Guition ESP32-S3-4848S040** i zainstaluj plugin.
-4. Po kompilacji sprawdź w Home Assistant integrację ESPHome — urządzenie powinno udostępnić encję odtwarzacza mediów.
-5. W automatyzacjach i usługach TTS używaj encji odtwarzacza przypisanej do tego ekranu.
-
-## Test / ograniczenia
-
-Manifest deklaruje API Tessera `0.24`, wymaga PSRAM i pasuje wyłącznie do board key `guition`. Składnia YAML i manifest są walidowane lokalnie. Nie wykonano pełnej kompilacji ESPHome ani testu na fizycznej płytce; przed codziennym użyciem należy wykonać build i sprawdzić odtwarzanie/TTS na urządzeniu.
-
-## Przed publikacją
-
-W `tessera-plugin.yaml` pole `maintainer: local` jest wartością tymczasową. Przed publikacją w katalogu Tessera zastąp je właściwą nazwą konta GitHub. Wersja `0.1.0` jest wersją początkową.
+The original I2S pins and 48 kHz / 16-bit mono stream are retained, with a separate announcement and music input. Firmware API and manifest target the 0.4.140 release. Physical speaker, wiring, actual audio levels and playback on the board need a hardware test. `flash_kb` is an estimate. `maintainer: local` is for a private plugin; set your GitHub account before publishing it in the community index.

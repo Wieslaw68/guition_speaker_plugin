@@ -1,0 +1,28 @@
+{
+  "app": {
+    "name": "Głośnik Guition",
+    "summary": "Głośnik I2S mono i sterowanie dźwiękiem dla Guition 4848S040.",
+    "description": "Odtwarzacz Home Assistant, komunikaty TTS, regulacja głośności, wyciszanie i test dźwięku. Bez mikrofonu.",
+    "tile_name": "Głośnik",
+    "tile_example": "50% · Gotowy",
+    "setting_volume": "Głośność",
+    "setting_mute": "Wyciszenie",
+    "setting_test": "Test dźwięku",
+    "setting_test_hint": "Krótki sygnał przy ustawionej głośności, gdy odtwarzacz jest bezczynny."
+  },
+  "screen": {
+    "name": "Głośnik",
+    "volume": "Głośność",
+    "mute": "Wycisz",
+    "unmute": "Włącz",
+    "muted": "Wyciszony",
+    "playing": "Odtwarzanie",
+    "announcing": "Komunikat",
+    "paused": "Pauza",
+    "ready": "Gotowy",
+    "test": "Test dźwięku",
+    "test_muted": "Włącz dźwięk lub zwiększ głośność",
+    "test_busy": "Odtwarzacz zajęty",
+    "test_sent": "Sygnał testowy wysłany"
+  }
+}

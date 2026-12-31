@@ -1,7 +1,28 @@
 {
   "app": {
     "name": "Guition Speaker",
-    "summary": "Adds mono I2S speaker output and a Home Assistant media player to the Guition ESP32-S3-4848S040.",
-    "description": "Speaker-only audio support for the Guition 4-inch ESP32-S3-4848S040 with the NS4168 amplifier. Adds a Home Assistant media player and mono announcement/TTS playback. No microphone is configured."
+    "summary": "Mono I2S speaker and local audio controls for Guition 4848S040.",
+    "description": "Provides a Home Assistant media player, TTS, volume and mute controls, and a sound test. No microphone.",
+    "tile_name": "Speaker",
+    "tile_example": "50% · Ready",
+    "setting_volume": "Volume",
+    "setting_mute": "Mute",
+    "setting_test": "Test sound",
+    "setting_test_hint": "Plays a short tone at the current volume when the player is idle."
+  },
+  "screen": {
+    "name": "Speaker",
+    "volume": "Volume",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "muted": "Muted",
+    "playing": "Playing",
+    "announcing": "Announcement",
+    "paused": "Paused",
+    "ready": "Ready",
+    "test": "Test sound",
+    "test_muted": "Unmute or raise volume",
+    "test_busy": "Player is busy",
+    "test_sent": "Test tone sent"
   }
 }
